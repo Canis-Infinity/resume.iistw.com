@@ -295,3 +295,14 @@ body:has(.pdf-document) {
     padding-top: 0;
   }
 }
+
+.pdf-project-page {
+  break-before: page;
+}
+.pdf-section-count {
+  float: right;
+  font-size: 8pt;
+  color: #738095;
+  font-weight: 400;
+  padding-top: 1.5mm;
+}

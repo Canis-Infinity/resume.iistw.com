@@ -1,3 +1,4 @@
+name: iistw-resume
 services:
   resume:
     build: .

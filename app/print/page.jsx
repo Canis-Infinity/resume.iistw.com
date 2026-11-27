@@ -58,6 +58,15 @@ export default async function PrintPage({ searchParams }) {
           errorCorrectionLevel: 'M',
         })
       : '';
+  const projectPageCount = Math.ceil(works.length / 6);
+  const projectPages = [];
+  let offset = 0;
+  for (let i = 0; i < projectPageCount; i++) {
+    const count =
+      Math.floor(works.length / projectPageCount) + (i < works.length % projectPageCount ? 1 : 0);
+    projectPages.push(works.slice(offset, offset + count));
+    offset += count;
+  }
   return (
     <main className="pdf-document" lang={lang === 'en' ? 'en' : 'zh-Hant'}>
       <section className="pdf-opening">
@@ -141,21 +150,20 @@ export default async function PrintPage({ searchParams }) {
             </div>
           ))}
         </div>
-        <h2 className="pdf-section-title pdf-projects-heading">
-          {lang === 'tw' ? '作品集' : 'Projects'}
-        </h2>
-        {works.length === 0 && (
-          <p>{lang === 'tw' ? '目前沒有公開的履歷作品。' : 'No projects to display yet.'}</p>
-        )}
-        {works.slice(0, 1).map((work) => (
-          <Work key={work.id} work={work} lang={lang} />
-        ))}
       </section>
-      <section className="pdf-projects">
-        {works.slice(1).map((work) => (
-          <Work key={work.id} work={work} lang={lang} />
-        ))}
-      </section>
+      {projectPages.map((pageWorks, pageIndex) => (
+        <section className="pdf-project-page" key={pageIndex}>
+          <h2 className="pdf-section-title">
+            {lang === 'tw' ? '作品集' : 'Projects'}{' '}
+            <span className="pdf-section-count">
+              {pageIndex + 1} / {projectPageCount}
+            </span>
+          </h2>
+          {pageWorks.map((work) => (
+            <Work key={work.id} work={work} lang={lang} />
+          ))}
+        </section>
+      ))}
       <span id="pdf-ready" hidden />
     </main>
   );
