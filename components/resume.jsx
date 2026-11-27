@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Item, ItemContent, ItemTitle, ItemDescription, ItemGroup } from '@/components/ui/item';
 import { Separator } from '@/components/ui/separator';
@@ -107,7 +108,8 @@ export default function Resume({ data, works, worksError }) {
   const [lang, setLang] = useState('tw'),
     [theme, setTheme] = useState('light'),
     [downloading, setDownloading] = useState(false),
-    [page, setPage] = useState(1);
+    [page, setPage] = useState(1),
+    [pageSize, setPageSize] = useState(10);
   useEffect(() => {
     try {
       setLang(localStorage.getItem('iistw-resume-lang') === 'en' ? 'en' : 'tw');
@@ -119,7 +121,6 @@ export default function Resume({ data, works, worksError }) {
   }, [lang]);
   const t = labels[lang],
     p = data[lang],
-    pageSize = 6,
     pageCount = Math.max(1, Math.ceil(works.length / pageSize));
   function toggleLang() {
     const next = lang === 'tw' ? 'en' : 'tw';
@@ -491,8 +492,8 @@ export default function Resume({ data, works, worksError }) {
                   </Item>
                 ))}
               </ItemGroup>
-              {pageCount > 1 && (
-                <div className="mt-7 flex flex-col items-center gap-3">
+              <div className="mt-7 flex flex-col items-center gap-4">
+                {pageCount > 1 && (
                   <Pagination>
                     <PaginationContent>
                       <PaginationItem>
@@ -528,12 +529,33 @@ export default function Resume({ data, works, worksError }) {
                       </PaginationItem>
                     </PaginationContent>
                   </Pagination>
+                )}
+                <div className="flex flex-wrap items-center justify-center gap-4">
                   <p className="text-xs text-muted-foreground" role="status">
                     {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, works.length)} /{' '}
                     {works.length}
                   </p>
+                  <div className="flex items-center gap-2">
+                    <label htmlFor="works-page-size" className="text-xs text-muted-foreground">
+                      {lang === 'tw' ? '每頁筆數' : 'Items per page'}
+                    </label>
+                    <NativeSelect
+                      id="works-page-size"
+                      value={pageSize}
+                      onChange={(event) => {
+                        setPageSize(Number(event.target.value));
+                        setPage(1);
+                      }}
+                    >
+                      {[10, 20, 50, 100].map((size) => (
+                        <NativeSelectOption key={size} value={size}>
+                          {size}
+                        </NativeSelectOption>
+                      ))}
+                    </NativeSelect>
+                  </div>
                 </div>
-              )}
+              </div>
             </>
           )}
         </section>
