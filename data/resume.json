@@ -1,0 +1,602 @@
+{
+  "tw": {
+    "name": "張永昌",
+    "role": "系統開發工程師",
+    "location": "台灣・高雄",
+    "education": "正修科技大學-資訊工程學系",
+    "intro": [
+      {
+        "text": "我是張永昌，現居高雄，畢業於正修科技大學資訊工程學系。目前擔任系統開發工程師，參與前後端功能開發、API 串接、資料庫設計與系統維護。"
+      },
+      {
+        "text": "開發經驗涵蓋財務報表、圖台、XR 平台及各類業務系統。重視需求釐清、問題排除與跨角色協作，持續改善程式結構與維護流程。"
+      },
+      {
+        "text": "也經營 Infinity 資訊工作室，累積網站建置、軟體開發與電腦維修經驗，並透過個人專案與技術筆記持續學習。"
+      }
+    ],
+    "skills": [
+      {
+        "title": "前端",
+        "groups": [
+          {
+            "title": "語言與框架",
+            "items": [
+              {
+                "name": "HTML",
+                "description": "能夠撰寫語意化的標記並應用於網頁結構"
+              },
+              {
+                "name": "CSS",
+                "description": "熟悉 CSS3 語法，能夠實現響應式設計"
+              },
+              {
+                "name": "JavaScript",
+                "description": "熟悉 ES6 語法，能夠撰寫高效且可維護的 JavaScript 程式碼"
+              },
+              {
+                "name": "React.js",
+                "description": "能夠開發單頁應用（SPA）並使用React Hooks"
+              },
+              {
+                "name": "Next.js",
+                "description": "能夠實現伺服器端渲染（SSR）、靜態站點生成（SSG）及客戶端渲染（CSR）"
+              },
+              {
+                "name": "Vue.js",
+                "description": "熟悉 Vue 3 Composition API，能開發模組化且易於維護的前端應用程式"
+              },
+              {
+                "name": "Angular",
+                "description": "熟悉 Angular 元件化架構，能使用 TypeScript 建置大型前端應用程式"
+              }
+            ]
+          },
+          {
+            "title": "庫",
+            "items": [
+              {
+                "name": "jQuery",
+                "description": "熟悉語法及其插件，能夠快速實現 DOM 操作和 AJAX 請求"
+              }
+            ]
+          },
+          {
+            "title": "技能",
+            "items": [
+              {
+                "name": "響應式設計",
+                "description": "能夠設計並實現適應不同設備和屏幕尺寸的網頁"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "後端",
+        "groups": [
+          {
+            "title": "語言與框架",
+            "items": [
+              {
+                "name": "Node.js",
+                "description": "能夠使用 Node.js 開發高效的後端服務"
+              },
+              {
+                "name": "Express.js",
+                "description": "熟悉框架，能夠構建 Restful API 和中介軟體"
+              },
+              {
+                "name": "C#",
+                "description": "熟悉物件導向設計，能開發穩定且易於維護的後端程式"
+              },
+              {
+                "name": "Django",
+                "description": "能快速建置後端服務、Restful API 與資料庫功能"
+              }
+            ]
+          },
+          {
+            "title": "庫",
+            "items": [
+              {
+                "name": "Mongoose",
+                "description": "熟悉 Mongoose ORM，能夠與 MongoDB 進行高效的資料庫操作"
+              },
+              {
+                "name": "JWT",
+                "description": "能夠使用 JWT 進行安全的用戶認證和授權"
+              }
+            ]
+          },
+          {
+            "title": "技能",
+            "items": [
+              {
+                "name": "Restful API",
+                "description": "能夠設計和實現 Restful API，確保其高效性和可擴展性"
+              },
+              {
+                "name": "MVC",
+                "description": "理解並應用 MVC 架構設計模式"
+              },
+              {
+                "name": "Middleware",
+                "description": "能夠編寫和應用中介軟體以處理請求和響應"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "資料庫",
+        "groups": [
+          {
+            "title": "類型",
+            "items": [
+              {
+                "name": "MySQL",
+                "description": "能夠設計和優化關聯資料庫，撰寫高效的 SQL 查詢"
+              },
+              {
+                "name": "MongoDB",
+                "description": "熟悉 NoSQL 資料庫，能夠進行高效的資料儲存和檢索"
+              },
+              {
+                "name": "SQL Server",
+                "description": "熟悉 SQL Server 資料庫，能進行資料表設計、SQL 查詢與效能優化"
+              }
+            ]
+          },
+          {
+            "title": "工具",
+            "items": [
+              {
+                "name": "MySQL Workbench",
+                "description": "用於設計和管理 MySQL 資料庫"
+              },
+              {
+                "name": "PopSQL",
+                "description": "圖形化 SQL 查詢工具"
+              },
+              {
+                "name": "Arctype",
+                "description": "視覺化的資料庫管理工具"
+              },
+              {
+                "name": "MongoDB Compass",
+                "description": "圖形化介面工具，用於管理 MongoDB 資料庫"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "開發工具",
+        "groups": [
+          {
+            "title": "IDE",
+            "items": [
+              {
+                "name": "VS Code",
+                "description": "主要開發工具，熟悉其延伸模組和快捷鍵"
+              },
+              {
+                "name": "Web Storm",
+                "description": "次要開發工具"
+              },
+              {
+                "name": "Sublime Text",
+                "description": "輕量級文本編輯器，用於快速編輯"
+              },
+              {
+                "name": "Notepad++",
+                "description": "簡單易用的文本編輯器，用於快速編輯"
+              }
+            ]
+          },
+          {
+            "title": "Git",
+            "items": [
+              {
+                "name": "GitHub",
+                "description": "了解 Git 版本控制，能夠進行基礎團隊協作和程式碼管理"
+              },
+              {
+                "name": "GitLab",
+                "description": "了解 Git 版本控制，能夠進行基礎團隊協作和程式碼管理"
+              }
+            ]
+          },
+          {
+            "title": "AI",
+            "items": [
+              {
+                "name": "ChatGPT",
+                "description": "使用 ChatGPT 進行輔助開發"
+              },
+              {
+                "name": "Codex",
+                "description": "協助程式開發、程式碼重構、除錯與自動化任務處理"
+              }
+            ]
+          },
+          {
+            "title": "瀏覽器",
+            "items": [
+              {
+                "name": "Chrome",
+                "description": "主要開發和測試瀏覽器"
+              },
+              {
+                "name": "Edge",
+                "description": "兼容性測試瀏覽器"
+              },
+              {
+                "name": "Arc Browser",
+                "description": "兼容性測試瀏覽器"
+              },
+              {
+                "name": "Safari",
+                "description": "兼容性測試瀏覽器"
+              },
+              {
+                "name": "Firefox",
+                "description": "兼容性測試瀏覽器"
+              },
+              {
+                "name": "Brave",
+                "description": "兼容性測試瀏覽器"
+              },
+              {
+                "name": "Vivaldi",
+                "description": "兼容性測試瀏覽器"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "title": "系統開發工程師",
+        "company": "允和科技股份有限公司",
+        "date": "2026-04 - 現在",
+        "intro": "",
+        "items": [
+          "參與海巡、XR 平台、特登、離岸風電、工館圖台、無人機與化學品擴散模擬等系統開發。",
+          "開發前後端功能，整合 API、資料庫、權限驗證、檔案上傳、統計圖表與圖台。",
+          "維護 Docker Compose、GitLab、Swagger、測試案例及部署文件，處理系統維護與問題排除。",
+          "協調設計、後端、Unity 與其他開發人員確認需求，並規劃職前訓練專案與驗收規範。"
+        ]
+      },
+      {
+        "title": "前端工程師",
+        "company": "正鼎軟體科技股份有限公司",
+        "date": "2025-03 - 2026-03",
+        "intro": "參與財務報表系統前端開發，與後端、報表系統密切協作，負責資料處理流程與報表呈現邏輯。",
+        "items": [
+          "使用 Telerik Reporting 開發與維護財務報表，與後端協作設計 API、統一 JSON 回傳格式。",
+          "將 SQL 查詢轉換為 LINQ，重構資料處理與轉換流程，改善查詢效能與連線逾時問題。",
+          "建立報表參數驗證與防呆機制，降低錯誤輸入；使用 Git 與 rebase 管理版本。"
+        ]
+      },
+      {
+        "title": "創辦人",
+        "company": "Infinity 資訊",
+        "date": "2015-05 - 現在",
+        "intro": "開始我的個人工作室之路。一開始專注在電腦販售、組裝、維修上，後來慢慢開始涉獵網站、程式開發的領域。",
+        "items": ["網站架設與維護", "桌機、筆電販售、檢修", "電腦零組件、周邊販售"]
+      }
+    ],
+    "secondaryName": "Canis Chang",
+    "summary": "專注前後端開發與系統整合，將需求轉化為實用、易維護的產品。",
+    "links": {
+      "github": "https://github.com/Canis-Infinity",
+      "studio": "https://iistw.com",
+      "blog": "https://blog.iistw.com"
+    }
+  },
+  "en": {
+    "name": "Canis Chang",
+    "role": "Full-Stack Developer",
+    "location": "Kaohsiung, Taiwan",
+    "education": "Department of CSIE - CSU",
+    "intro": [
+      {
+        "text": "I am Canis Chang, a system development engineer based in Kaohsiung, Taiwan, with a degree in Computer Science and Information Engineering from Cheng Shiu University. My work spans frontend and backend development, API integration, database design, and system maintenance."
+      },
+      {
+        "text": "My experience includes financial reporting, mapping, XR platforms, and business applications. I focus on clarifying requirements, troubleshooting, and collaborating across disciplines to improve maintainability."
+      },
+      {
+        "text": "I also run Infinity Studio, where I work on websites, software, and computer services, and continue learning through personal projects and technical writing."
+      }
+    ],
+    "skills": [
+      {
+        "title": "Front-End",
+        "groups": [
+          {
+            "title": "Languages & Frameworks",
+            "items": [
+              {
+                "name": "HTML",
+                "description": "Semantic markup and accessible page structure."
+              },
+              {
+                "name": "CSS",
+                "description": "CSS3 styling and responsive layouts."
+              },
+              {
+                "name": "JavaScript",
+                "description": "ES6+ development and maintainable application logic."
+              },
+              {
+                "name": "React.js",
+                "description": "Single-page applications and React Hooks."
+              },
+              {
+                "name": "Next.js",
+                "description": "Server rendering, static generation, and client rendering."
+              },
+              {
+                "name": "Vue.js",
+                "description": "Vue 3 Composition API and modular applications."
+              },
+              {
+                "name": "Angular",
+                "description": "Component architecture and TypeScript applications."
+              }
+            ]
+          },
+          {
+            "title": "Libraries",
+            "items": [
+              {
+                "name": "jQuery",
+                "description": "Familiar with syntax and plugins, able to quickly implement DOM manipulation and AJAX requests"
+              }
+            ]
+          },
+          {
+            "title": "Skills",
+            "items": [
+              {
+                "name": "RWD",
+                "description": "Capable of designing and implementing webpages that adapt to various devices and screen sizes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Back-End",
+        "groups": [
+          {
+            "title": "Languages & Frameworks",
+            "items": [
+              {
+                "name": "Node.js",
+                "description": "Backend services and application logic."
+              },
+              {
+                "name": "Express.js",
+                "description": "RESTful APIs and middleware."
+              },
+              {
+                "name": "C#",
+                "description": "Object-oriented backend development."
+              },
+              {
+                "name": "Django",
+                "description": "Backend services, RESTful APIs, and database integration."
+              }
+            ]
+          },
+          {
+            "title": "Libraries",
+            "items": [
+              {
+                "name": "Mongoose",
+                "description": "Familiar with Mongoose ORM, able to perform efficient database operations with MongoDB"
+              },
+              {
+                "name": "JWT",
+                "description": "Able to use JWT for secure user authentication and authorization"
+              }
+            ]
+          },
+          {
+            "title": "Skills",
+            "items": [
+              {
+                "name": "Restful API",
+                "description": "Able to design and implement Restful APIs, ensuring their efficiency and scalability"
+              },
+              {
+                "name": "MVC",
+                "description": "Understand and apply the MVC architectural pattern"
+              },
+              {
+                "name": "Middleware",
+                "description": "Able to write and apply middleware to handle requests and responses"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Database",
+        "groups": [
+          {
+            "title": "Category",
+            "items": [
+              {
+                "name": "MySQL",
+                "description": "Relational database design and SQL optimization."
+              },
+              {
+                "name": "MongoDB",
+                "description": "NoSQL data storage and queries."
+              },
+              {
+                "name": "SQL Server",
+                "description": "Schema design, SQL queries, and performance tuning."
+              }
+            ]
+          },
+          {
+            "title": "Tools",
+            "items": [
+              {
+                "name": "MySQL Workbench",
+                "description": "Used for designing and managing MySQL databases"
+              },
+              {
+                "name": "PopSQL",
+                "description": "Graphical SQL query tool"
+              },
+              {
+                "name": "Arctype",
+                "description": "Visual database management tool"
+              },
+              {
+                "name": "MongoDB Compass",
+                "description": "Graphical interface tool for managing MongoDB databases"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Development Tools",
+        "groups": [
+          {
+            "title": "IDE",
+            "items": [
+              {
+                "name": "VS Code",
+                "description": "Primary editor; extensions and keyboard shortcuts."
+              },
+              {
+                "name": "Web Storm",
+                "description": "Secondary development environment."
+              },
+              {
+                "name": "Sublime Text",
+                "description": "Lightweight editing and quick changes."
+              },
+              {
+                "name": "Notepad++",
+                "description": "Quick text and code editing."
+              }
+            ]
+          },
+          {
+            "title": "Git",
+            "items": [
+              {
+                "name": "GitHub",
+                "description": "Understanding of Git version control, capable of basic team collaboration and code management"
+              },
+              {
+                "name": "GitLab",
+                "description": "Understanding of Git version control, capable of basic team collaboration and code management"
+              }
+            ]
+          },
+          {
+            "title": "AI",
+            "items": [
+              {
+                "name": "ChatGPT",
+                "description": "Using ChatGPT for code assistance"
+              },
+              {
+                "name": "Codex",
+                "description": "Used for coding, refactoring, debugging, and development automation"
+              }
+            ]
+          },
+          {
+            "title": "Browsers",
+            "items": [
+              {
+                "name": "Chrome",
+                "description": "Primary development and testing browser"
+              },
+              {
+                "name": "Edge",
+                "description": "Browser for compatibility testing"
+              },
+              {
+                "name": "Arc Browser",
+                "description": "Browser for compatibility testing"
+              },
+              {
+                "name": "Safari",
+                "description": "Browser for compatibility testing"
+              },
+              {
+                "name": "Firefox",
+                "description": "Browser for compatibility testing"
+              },
+              {
+                "name": "Brave",
+                "description": "Browser for compatibility testing"
+              },
+              {
+                "name": "Vivaldi",
+                "description": "Browser for compatibility testing"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "title": "Full-Stack Developer",
+        "company": "YUNHE Technology Co.,Ltd.",
+        "date": "2026-04 - Present",
+        "intro": "",
+        "items": [
+          "Contributed to maritime patrol, XR, factory registration, offshore wind, facility mapping, drone, and chemical dispersion systems.",
+          "Built frontend and backend features integrating APIs, databases, authentication, uploads, charts, and maps.",
+          "Maintained Docker Compose, GitLab, Swagger, tests, and deployment documentation; troubleshot system issues.",
+          "Coordinated with designers, backend and Unity developers, and planned onboarding projects and acceptance criteria."
+        ]
+      },
+      {
+        "title": "Front-end Engineer",
+        "company": "Jeng Diing Software Technology Co.,Ltd.",
+        "date": "2025-03 - 2026-03",
+        "intro": "Participated in frontend development of a financial reporting system, working closely with backend and reporting teams. Responsible for data processing workflows and report presentation logic.",
+        "items": [
+          "Developed financial reports with Telerik Reporting; collaborated on APIs and standardized JSON responses.",
+          "Converted SQL queries to LINQ and refactored data processing pipelines to improve performance and resolve timeouts.",
+          "Added report parameter validation to reduce input errors; managed code with Git and rebase."
+        ]
+      },
+      {
+        "title": "Founder",
+        "company": "Infinity Studio",
+        "date": "2015-05 - Present",
+        "intro": "Started my own studio, initially focusing on computer sales, assembly, and repair, and later expanding into web and software development.",
+        "items": [
+          "Built and maintained websites",
+          "Sold, assembled, and repaired desktops and laptops",
+          "Sold computer components and peripherals"
+        ]
+      }
+    ],
+    "secondaryName": "張永昌",
+    "summary": "Full-stack development and systems integration, turning requirements into practical, maintainable products.",
+    "links": {
+      "github": "https://github.com/Canis-Infinity",
+      "studio": "https://iistw.com",
+      "blog": "https://blog.iistw.com"
+    }
+  }
+}

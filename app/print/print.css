@@ -1,0 +1,297 @@
+@page {
+  size: A4;
+  margin: 11mm 10mm 13mm;
+}
+html:has(.pdf-document) {
+  color-scheme: light !important;
+  background: #fff !important;
+}
+body:has(.pdf-document) {
+  background: #fff !important;
+  color: #303a49 !important;
+}
+.pdf-document {
+  width: 190mm;
+  margin: 0 auto;
+  font-family: Inter, 'Noto Sans TC', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.65;
+  background: #fff;
+  color: #303a49;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pdf-document h1,
+.pdf-document h2,
+.pdf-document h3,
+.pdf-document h4 {
+  margin: 0;
+  font-weight: 500;
+}
+.pdf-document p,
+.pdf-document ul {
+  margin: 0;
+}
+.pdf-document ul {
+  padding-left: 4mm;
+}
+.pdf-document h3 {
+  color: #2b609d;
+  font-size: 10.5pt;
+}
+.pdf-document h4 {
+  font-size: 8.5pt;
+  color: #416487;
+}
+.pdf-document a {
+  color: #356da9;
+  overflow-wrap: anywhere;
+}
+.pdf-hero {
+  background: #eff4fa;
+  border-top: 2mm solid #356da9;
+  padding: 8mm;
+  margin-bottom: 7mm;
+}
+.pdf-hero-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 5mm;
+  align-items: start;
+}
+.pdf-hero h1 {
+  font-size: 24pt;
+  color: #203958;
+  letter-spacing: -0.5pt;
+}
+.pdf-hero h1 span {
+  font-size: 14pt;
+  margin-left: 2mm;
+  color: #526d8e;
+}
+.pdf-hero h2 {
+  font-size: 11pt;
+  color: #356da9;
+  margin: 2mm 0 1mm;
+}
+.pdf-hero-heading p {
+  font-size: 7.5pt;
+  color: #61758a;
+}
+.pdf-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  font-size: 7pt;
+  padding-top: 2mm;
+}
+.pdf-intro {
+  margin-top: 5mm;
+  font-size: 8.5pt;
+  line-height: 1.75;
+}
+.pdf-intro p + p,
+.pdf-intro ul {
+  margin-top: 2mm;
+}
+.pdf-section-title {
+  font-size: 13pt !important;
+  border-left: 1mm solid #356da9;
+  padding-left: 3mm;
+  margin: 5mm 0 4mm !important;
+  color: #2b609d;
+}
+.pdf-timeline {
+  list-style: none;
+  margin: 0 0 5mm;
+  padding-left: 4mm;
+  border-left: 0.3mm solid #d5dde8;
+}
+.pdf-timeline > li {
+  position: relative;
+  margin-bottom: 5mm;
+  break-inside: avoid;
+}
+.pdf-timeline > li::before {
+  content: '';
+  position: absolute;
+  left: -5.1mm;
+  top: 1.8mm;
+  width: 1.8mm;
+  height: 1.8mm;
+  border-radius: 50%;
+  background: #7698c1;
+}
+.pdf-job-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5mm;
+}
+.pdf-job-heading time {
+  font-size: 7.5pt;
+  color: #6a7789;
+  white-space: nowrap;
+}
+.pdf-timeline > li > p,
+.pdf-timeline ul {
+  font-size: 8pt;
+  color: #536074;
+  line-height: 1.65;
+}
+.pdf-job-heading p {
+  font-size: 8pt;
+}
+.pdf-work {
+  display: grid;
+  grid-template-columns: 48mm minmax(0, 1fr) 23mm;
+  gap: 5mm;
+  padding: 3mm 0;
+  border-bottom: 0.2mm solid #e1e6ee;
+  break-inside: avoid;
+}
+.pdf-cover {
+  width: 48mm;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border: 0.2mm solid #e1e6ee;
+  border-radius: 1mm;
+}
+.pdf-work h3 {
+  font-size: 10pt;
+  margin-bottom: 1.5mm;
+}
+.pdf-work p {
+  font-size: 8pt;
+  line-height: 1.65;
+}
+.pdf-work .pdf-tags {
+  font-size: 6.5pt;
+  color: #738095;
+  margin: 2mm 0 1mm;
+}
+.pdf-work a {
+  display: block;
+  font-size: 6.5pt;
+}
+.pdf-qr {
+  width: 23mm;
+  height: 23mm;
+}
+.pdf-projects:empty {
+  display: none;
+}
+@media screen {
+  .pdf-document {
+    box-shadow: 0 0 0 1px #ddd;
+    padding: 11mm 10mm;
+    width: 210mm;
+    margin: 20px auto;
+  }
+  .pdf-more-skills,
+  .pdf-experience {
+    margin-top: 15mm;
+    border-top: 1px dashed #ddd;
+    padding-top: 8mm;
+  }
+}
+@media print {
+  .pdf-document {
+    margin: 0;
+  }
+  .pdf-hero,
+  .pdf-work {
+    box-shadow: none;
+  }
+  #nprogress {
+    display: none !important;
+  }
+}
+.pdf-experience {
+  break-before: auto;
+}
+.pdf-skill-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm 6mm;
+  margin-bottom: 5mm;
+}
+.pdf-skill-summary > div {
+  break-inside: avoid;
+  border: 0.2mm solid #e1e6ee;
+  padding: 3mm;
+  border-radius: 1mm;
+}
+.pdf-skill-summary h3 {
+  font-size: 14pt;
+  font-weight: 600;
+  background: #edf3fa;
+  border-bottom: 0.3mm solid #c9d9eb;
+  margin: -3mm -3mm 3mm;
+  padding: 3mm;
+}
+.pdf-skill-summary p {
+  font-size: 7.5pt;
+  line-height: 1.7;
+  margin-top: 1.5mm;
+  color: #536074;
+}
+.pdf-skill-summary strong {
+  font-weight: 500;
+  color: #344b67;
+  margin-right: 1mm;
+}
+.pdf-section-title {
+  break-after: avoid;
+}
+.pdf-skills-heading {
+  break-before: page;
+}
+.pdf-projects-heading {
+  break-before: page;
+}
+.pdf-skill-group + .pdf-skill-group {
+  border-top: 0.2mm solid #e1e6ee;
+  margin-top: 3mm;
+  padding-top: 2mm;
+}
+.pdf-skill-group h4 {
+  font-size: 8pt;
+  font-weight: 600;
+  color: #356da9;
+  margin-bottom: 2mm;
+}
+.pdf-skill-detail {
+  display: grid;
+  grid-template-columns: 21mm 1fr;
+  gap: 2mm;
+  margin: 1.7mm 0;
+}
+.pdf-skill-detail dt {
+  font-size: 8pt;
+  font-weight: 600;
+  color: #243f60;
+}
+.pdf-skill-detail dd {
+  font-size: 7.5pt;
+  line-height: 1.55;
+  color: #536074;
+  margin: 0;
+}
+.pdf-skill-group dl {
+  margin: 0;
+}
+.pdf-skill-tag {
+  display: inline-block;
+  background: #f0f3f7;
+  border-radius: 0.8mm;
+  padding: 0.5mm 1.5mm;
+  margin: 0 1mm 1mm 0;
+  color: #344b67;
+}
+@media screen {
+  .pdf-experience {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+}
