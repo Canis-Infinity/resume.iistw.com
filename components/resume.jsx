@@ -307,22 +307,25 @@ export default function Resume({ data, works, worksError }) {
           </div>
         </section>
         <Separator />
-        <section
-          id="experience"
-          className="resume-section grid gap-6 py-12 md:grid-cols-[220px_1fr] md:gap-12"
-        >
+        <section id="experience" className="resume-section py-12">
           <SectionTitle title={t.experience} subtitle="Experience" />
-          <Timeline className="gap-8">
+          <Timeline className="gap-0">
             {p.jobs.map((job, i) => (
-              <TimelineItem key={i}>
-                <TimelineDot />
-                <TimelineConnector />
-                <TimelineContent className="w-full pb-2">
-                  <TimelineHeader className="mb-2 flex-wrap items-baseline justify-between gap-2">
-                    <TimelineTitle className="text-lg font-medium">{job.title}</TimelineTitle>
-                    <TimelineTime className="text-xs tabular-nums">{job.date}</TimelineTime>
+              <TimelineItem key={i} className="gap-4 pb-6 sm:gap-6">
+                <TimelineDot className="mt-7 border-primary" />
+                <TimelineConnector className="top-7" />
+                <TimelineContent className="min-w-0 rounded-2xl border bg-card/30 p-5 sm:p-6">
+                  <TimelineHeader className="mb-5 gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <TimelineTitle className="text-lg font-semibold sm:text-xl">
+                        {job.title}
+                      </TimelineTitle>
+                      <p className="mt-1.5 text-sm font-medium text-primary">{job.company}</p>
+                    </div>
+                    <TimelineTime className="w-fit shrink-0 rounded-md bg-muted px-2.5 py-1 text-xs tabular-nums">
+                      {job.date}
+                    </TimelineTime>
                   </TimelineHeader>
-                  <p className="mb-4 text-sm font-medium text-primary">{job.company}</p>
                   <TimelineDescription render={<div />} className="prose-copy text-sm leading-7">
                     {job.intro && <p>{job.intro}</p>}
                     <ul>
