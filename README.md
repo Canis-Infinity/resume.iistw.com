@@ -5,7 +5,7 @@ Next.js App Router、React、Tailwind CSS v4、shadcn/ui Base Nova、Dice UI Tim
 ## 資料來源
 
 - `GET https://api.iistw.com/api/resume`：由後台「履歷表」管理的中英文基本資料、介紹、技能與經歷。
-- `GET https://api.iistw.com/api/works?resume=true`：只顯示勾選的作品，使用後端排序。網站預設每頁 10 件，可選擇 10、20、50、100 件；切換筆數回到第一頁，PDF 包含全部作品。
+- `GET https://api.iistw.com/api/works?resume=true`：只顯示勾選的作品，使用後端排序。回到瀏覽器頁面時同步最新資料，頁面開啟期間每 30 秒更新；保留語言、主題與每頁筆數。網站預設每頁 10 件，可選擇 10、20、50、100 件；切換筆數回到第一頁，PDF 包含全部作品。
 - 前台與 PDF 共用 API，不從舊 PDF 抽取資料。`data/resume.json` 僅供本機預覽與初始資料核對；正式內容存在後端 MongoDB。
 - API 失敗顯示錯誤／重試；不以過期資料冒充最新履歷。
 

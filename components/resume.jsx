@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   ArrowUpRight,
   Code2,
@@ -105,6 +106,20 @@ function SectionTitle({ title, subtitle, children }) {
   );
 }
 export default function Resume({ data, works, worksError }) {
+  const router = useRouter();
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === 'visible') router.refresh();
+    };
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    const timer = window.setInterval(refresh, 30000);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+      window.clearInterval(timer);
+    };
+  }, [router]);
   const [lang, setLang] = useState('tw'),
     [theme, setTheme] = useState('light'),
     [downloading, setDownloading] = useState(false),
@@ -122,6 +137,9 @@ export default function Resume({ data, works, worksError }) {
   const t = labels[lang],
     p = data[lang],
     pageCount = Math.max(1, Math.ceil(works.length / pageSize));
+  useEffect(() => {
+    setPage((current) => Math.min(current, pageCount));
+  }, [pageCount]);
   function toggleLang() {
     const next = lang === 'tw' ? 'en' : 'tw';
     setLang(next);
