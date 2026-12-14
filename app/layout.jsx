@@ -27,7 +27,8 @@ export default function RootLayout({ children }) {
         />
         <NextTopLoader color="#2563eb" showSpinner={false} height={2} />
         <TooltipProvider delay={300}>
-          <Toaster>{children}</Toaster>
+          {children}
+          <Toaster />
         </TooltipProvider>
       </body>
     </html>
