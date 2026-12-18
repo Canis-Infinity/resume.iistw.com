@@ -44,3 +44,7 @@ curl -f http://127.0.0.1:6012/
 `components/ui` 由官方 shadcn / Dice registry 安裝。網站以這些元件組合；字型以 Fontsource 自行託管。舊版中英文 PDF 保留於 `public/file/`。
 
 Commit 必須包含 type、scope、中文 subject 與中文列點 body；scope 使用功能名稱，不使用專案名稱。
+
+### 映像安全更新
+
+建置時更新 Debian 套件，正式容器直接執行 Node.js，不保留 npm、Corepack 或 Yarn。定期使用 `docker compose build --pull --no-cache` 刷新安全更新，驗證候選映像後再執行 `docker compose up -d --no-build`。升級 Node.js 時同步更新 Dockerfile 的版本與映像摘要。
