@@ -1,7 +1,20 @@
 name: iistw-resume
 services:
   resume:
-    build: .
+    build:
+      context: .
+      target: web
+    depends_on:
+      generator:
+        condition: service_healthy
+    volumes:
+      - pdf:/pdf:ro
+    cpus: 1
+    mem_limit: 768m
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
     container_name: iistw-resume
     ports:
       - '127.0.0.1:6012:6012'
@@ -21,3 +34,32 @@ services:
       timeout: 15s
       retries: 3
       start_period: 40s
+
+  generator:
+    build:
+      context: .
+      target: generator
+    container_name: iistw-resume-generator
+    init: true
+    restart: unless-stopped
+    environment:
+      BACKEND_API_BASE_URL: https://api.iistw.com
+      HOSTNAME: 127.0.0.1
+    volumes:
+      - pdf:/pdf
+    cpus: 2
+    mem_limit: 1536m
+    pids_limit: 256
+    shm_size: 256mb
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'test -s /pdf/current && find /tmp/pdf-ready -mmin -15 | grep -q pdf-ready']
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 200s
+volumes:
+  pdf:

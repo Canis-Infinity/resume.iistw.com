@@ -45,6 +45,10 @@ curl -f http://127.0.0.1:6012/
 
 Commit 必須包含 type、scope、中文 subject 與中文列點 body；scope 使用功能名稱，不使用專案名稱。
 
+### 正式站 PDF 與限流
+
+以 docker compose up -d --build 啟動背景生成器與網站。生成器只監聽容器內部迴圈介面，每分鐘檢查來源，每小時強制更新一次。雙語檔案都成功才替換 pdf 磁碟區的 current 版本檔，網站唯讀掛載。首次部署須等待生成器健康。生成器仍使用無沙箱 Chromium，限制來源、程序數、CPU 及記憶體，禁止對外發布其連接埠。部署 deploy/resume.conf 到 Nginx 的 http 包含目錄，測試設定後重載。API 每個來源位址每分鐘 30 次，突發 10 次，最多 6 條並行請求，超過回傳 429。
+
 ### 映像安全更新
 
 基底映像採用 Node.js 24 與 Debian 13（Trixie）Slim。建置時更新 Debian 套件，正式容器直接執行 Node.js，不保留 npm、Corepack 或 Yarn。定期使用 `docker compose build --pull --no-cache` 刷新安全更新，驗證候選映像後再執行 `docker compose up -d --no-build`。升級 Node.js 時同步更新 Dockerfile 的版本與映像摘要。
