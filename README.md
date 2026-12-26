@@ -52,3 +52,9 @@ Commit 必須包含 type、scope、中文 subject 與中文列點 body；scope �
 ### 映像安全更新
 
 網站使用 Node.js 24 Alpine。PDF 產生器在 Debian 建置，再將同一版 Node.js 與 standalone 程式複製到 Wolfi，執行環境只安裝列印所需的函式庫及字型。使用官方 Chrome for Testing 的 Linux x64 Headless Shell，更新時須同步核對下載網址、版本和 SHA-256。容器沿用 UID 與 GID 1000 存取 PDF 磁碟區。部署前以獨立磁碟區驗證雙語 PDF，再比對映像掃描與瀏覽器安全公告，避免漏掉非套件管理器安裝的瀏覽器。
+
+### 原生套件更新與驗證
+
+PDF 產生器使用 SQLite 3.55 維護分支及 ALSA 1.2.17 預發行原始碼，提交識別碼與 SHA-256 固定在 Dockerfile。僅保留空音訊裝置，不建置多裝置 PCM、拓撲解析或 SQLite FTS5。建置時以實際共享函式庫測試一般 SQL 操作與 FTS5 編譯選項。
+
+套件由 abuild 解析 Wolfi 的共享函式庫相依性，建置期間以暫存金鑰簽署，僅在安裝該批 APK 時信任公鑰。更新時同步調整 docker/package.sh 的版本與來源日期，重跑測試、雙語 PDF 比對和完整映像掃描。只更新產生器時使用 `docker compose build --pull generator`，驗證通過後執行 `docker compose up -d --no-build --no-deps --wait generator`。
