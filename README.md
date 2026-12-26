@@ -51,4 +51,4 @@ Commit 必須包含 type、scope、中文 subject 與中文列點 body；scope �
 
 ### 映像安全更新
 
-網站透過 Compose 的 NODE_BASE 使用 Node.js 24 Alpine，生成器使用預設的 Node.js 24 Debian 13 Slim，以接收 Debian 的 Chromium 安全更新。兩者分別在相同基底建置與執行。建置時用 apk 或 apt 更新系統套件，正式容器直接執行 Node.js，不保留 npm、Corepack 或 Yarn。定期使用 `docker compose build --pull --no-cache` 刷新安全更新，驗證候選映像後再執行 `docker compose up -d --no-build`。升級 Node.js 時同步更新 Dockerfile 和 docker-compose.yml 的版本與映像摘要。
+網站使用 Node.js 24 Alpine。PDF 產生器在 Debian 建置，再將同一版 Node.js 與 standalone 程式複製到 Wolfi，執行環境只安裝列印所需的函式庫及字型。使用官方 Chrome for Testing 的 Linux x64 Headless Shell，更新時須同步核對下載網址、版本和 SHA-256。容器沿用 UID 與 GID 1000 存取 PDF 磁碟區。部署前以獨立磁碟區驗證雙語 PDF，再比對映像掃描與瀏覽器安全公告，避免漏掉非套件管理器安裝的瀏覽器。
