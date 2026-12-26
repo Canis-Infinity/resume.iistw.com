@@ -1,5 +1,7 @@
-FROM node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
-RUN apk upgrade --no-cache
+ARG NODE_BASE=node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
+FROM ${NODE_BASE} AS base
+RUN if command -v apk >/dev/null; then apk upgrade --no-cache; \
+    else apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*; fi
 
 FROM base AS build
 WORKDIR /app
@@ -23,7 +25,7 @@ CMD ["node", "server.js"]
 
 FROM web AS generator
 USER root
-RUN apk add --no-cache chromium ca-certificates font-noto-cjk \
+RUN apt-get update && apt-get install -y --no-install-recommends chromium ca-certificates fonts-noto-cjk && rm -rf /var/lib/apt/lists/* \
     && install -d -o node -g node /pdf
 COPY lib ./lib
 COPY scripts/generate.mjs ./scripts/

@@ -51,4 +51,4 @@ Commit 必須包含 type、scope、中文 subject 與中文列點 body；scope �
 
 ### 映像安全更新
 
-基底映像採用 Node.js 24 與 Alpine Linux。建置時使用 apk 更新系統套件，正式容器直接執行 Node.js，不保留 npm、Corepack 或 Yarn。定期使用 `docker compose build --pull --no-cache` 刷新安全更新，驗證候選映像後再執行 `docker compose up -d --no-build`。升級 Node.js 時同步更新 Dockerfile 的版本與映像摘要。
+網站透過 Compose 的 NODE_BASE 使用 Node.js 24 Alpine，生成器使用預設的 Node.js 24 Debian 13 Slim，以接收 Debian 的 Chromium 安全更新。兩者分別在相同基底建置與執行。建置時用 apk 或 apt 更新系統套件，正式容器直接執行 Node.js，不保留 npm、Corepack 或 Yarn。定期使用 `docker compose build --pull --no-cache` 刷新安全更新，驗證候選映像後再執行 `docker compose up -d --no-build`。升級 Node.js 時同步更新 Dockerfile 和 docker-compose.yml 的版本與映像摘要。
