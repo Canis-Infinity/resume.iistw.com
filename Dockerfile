@@ -1,5 +1,5 @@
-FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS base
-RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+FROM node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
+RUN apk upgrade --no-cache
 
 FROM base AS build
 WORKDIR /app
@@ -23,7 +23,7 @@ CMD ["node", "server.js"]
 
 FROM web AS generator
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends chromium ca-certificates fonts-noto-cjk && rm -rf /var/lib/apt/lists/* \
+RUN apk add --no-cache chromium ca-certificates font-noto-cjk \
     && install -d -o node -g node /pdf
 COPY lib ./lib
 COPY scripts/generate.mjs ./scripts/
